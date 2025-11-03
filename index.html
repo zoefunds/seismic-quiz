@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background video (kept outside of main content so it's purely decorative) -->
+  <!-- Provide both WebM and MP4 for better browser coverage. Add a poster.jpg fallback image for very old browsers / when video is blocked. -->
+  <video id="bg-video" class="bg-video" autoplay muted loop playsinline poster="poster.jpg" aria-hidden="true">
+    <source src="background.mp4" type="video/mp4" />
+    <!-- If the browser doesn't support video, the poster will be shown by the <video> element -->
+  </video>
+
+  <!-- subtle overlay to keep foreground readable -->
+  <div class="video-overlay" aria-hidden="true"></div>
+
+  <main class="container content" role="main">
+    <!-- header with logo and title -->
+    <header class="quiz-header card" role="banner">
+      <img id="logo" src="logo.jpg" alt="Seismic logo" />
+      <div class="title-block">
+        <h1 id="quiz-title">Seismic Quiz</h1>
+        <p class="small" id="quiz-subtitle">Test your knowledge on Seismic</p>
+      </div>
+    </header>
+
+    <section id="quiz-area" aria-live="polite">
+      <!-- Start / username screen -->
+      <div id="start-screen" class="card">
+        <label for="username" class="small">Enter your username (required)</label>
+        <input id="username" name="username" type="text" placeholder="Your Discord Handle" autocomplete="off" />
+
+        <!-- NEW: universal password field -->
+        <label for="quiz-password" class="small" style="margin-top:10px;">Quiz password (required)</label>
+        <input id="quiz-password" name="quiz-password" type="password" placeholder="Enter quiz password" autocomplete="off" />
+
+        <div class="controls" style="margin-top:12px;">
+          <!-- Start button will only become enabled when username + correct password are entered -->
+          <button id="start-btn" class="btn" disabled type="button">Start Quiz</button>
+        </div>
+        <p class="small" style="margin-top:8px;" id="decrypt-hint">Enter the universal password to start the quiz.</p>
+      </div>
+
+      <!-- Question screen -->
+      <div id="question-screen" class="card hidden">
+        <div class="top-row">
+          <div id="progress" class="progress">Question <span id="current-num">1</span> / <span id="total-num">1</span></div>
+          <div id="timer" class="timer" aria-live="polite">Time left: <span id="time-left">10</span>s</div>
+        </div>
+
+        <h2 id="question-text"></h2>
+        <ul id="options" class="options-list" role="list"></ul>
+
+        <div class="controls">
+          <button id="next-btn" class="btn" disabled>Next</button>
+        </div>
+      </div>
+
+      <!-- Result screen -->
+      <div id="result-screen" class="card hidden">
+        <h2>Results</h2>
+        <p id="score-text"></p>
+
+        <!-- Share area: preview, download and share button -->
+        <div id="share-area" class="share-area">
+          <!-- invisible canvas used to create the PNG -->
+          <canvas id="result-canvas" width="1200" height="630" class="hidden" aria-hidden="true"></canvas>
+
+          <!-- preview of generated image -->
+          <img id="result-preview" class="result-preview hidden" alt="Share preview" />
+
+          <div class="share-controls">
+            <a id="download-link" class="btn" download="quiz-result.png" style="display:none">Download Image</a>
+            <button id="tweet-btn" class="btn tweet">Share to Tweet</button>
+            <div id="share-hint" class="small" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div id="answers-review"></div>
+        <div class="controls">
+          <button id="retry-btn" class="btn">Retry</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / footnote with trademark -->
+  <footer class="site-footer" role="contentinfo">
+    Developed by <a href="https://x.com/BardoftheBlocks" target="_blank" rel="noopener">BardoftheBlocks</a>
+  </footer>
+
+  <script src="script.js"></script>
+  <!-- optional small script to pause/play background video on page visibility to save CPU/battery -->
+  <script src="script-bg.js"></script>
+</body>
+</html>

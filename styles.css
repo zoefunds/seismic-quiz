@@ -1,0 +1,200 @@
+:root{
+  --bg:#f6f9fc;
+  --card:#ffffff;
+  --accent:#2563eb;
+  --muted:#6b7280;
+  --success:#16a34a;
+}
+
+/* Layout reset and page container adjustments so video sits behind content */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background:var(--bg);
+  color:#111827;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+/* Background video styling: cover, centered, fixed and behind everything */
+.bg-video{
+  position:fixed;
+  top:50%;
+  left:50%;
+  width:auto;
+  height:120%;
+  min-width:100%;
+  min-height:100%;
+  transform:translate(-50%,-50%);
+  object-fit:cover;
+  z-index:-100; /* firmly behind page content */
+  pointer-events:none;
+}
+
+/* overlay to improve text contrast on top of the video */
+.video-overlay{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(rgba(0,0,0,0.30), rgba(0,0,0,0.20));
+  z-index:-50;
+  pointer-events:none;
+}
+
+/* main content sits above video */
+.container{
+  width:100%;
+  max-width:720px;
+  position:relative;
+  z-index:1;
+}
+
+/* header */
+.quiz-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+}
+#logo{
+  width:56px;
+  height:56px;
+  object-fit:contain;
+  border-radius:8px;
+  background:transparent;
+  flex:0 0 56px;
+}
+.title-block h1{
+  margin:0;
+  font-size:1.25rem;
+}
+.title-block .small{margin:4px 0 0 0;color:var(--muted)}
+
+/* cards and UI */
+.card{
+  background:var(--card);
+  border-radius:8px;
+  box-shadow:0 6px 20px rgba(15,23,42,0.08);
+  padding:20px;
+  margin-bottom:12px;
+  width:100%;
+}
+
+.hidden{display:none}
+
+h1{margin:0 0 12px 0;font-size:1.5rem}
+h2{font-size:1.125rem;margin:8px 0}
+
+.small{font-size:0.9rem;color:var(--muted)}
+.progress{font-size:0.9rem;color:var(--muted)}
+
+.options-list{list-style:none;padding:0;margin:12px 0}
+.options-list li{
+  margin:8px 0;
+}
+.option-btn{
+  width:100%;
+  text-align:left;
+  padding:10px 12px;
+  border-radius:6px;
+  border:1px solid #e6e9ee;
+  background:white;
+  cursor:pointer;
+}
+.option-btn[aria-pressed="true"]{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(37,99,235,0.08);
+}
+.option-btn.correct{border-color:var(--success);background:#ecfdf5}
+.option-btn.incorrect{border-color:#dc2626;background:#ffefef}
+
+.controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+.btn{
+  background:var(--accent);
+  color:white;
+  padding:10px 14px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+.btn:disabled{opacity:0.6;cursor:not-allowed}
+.btn.tweet{background:#1da1f2}
+
+/* username input */
+#username{
+  width:100%;
+  padding:10px 12px;
+  margin-top:6px;
+  border-radius:6px;
+  border:1px solid #e6e9ee;
+  font-size:1rem;
+}
+
+/* timer */
+.top-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.timer{
+  font-weight:600;
+  color:var(--muted);
+}
+
+/* answers review */
+#answers-review .answer-item{border-top:1px dashed #e6e9ee;padding:12px 0}
+
+/* Share area */
+.share-area{ margin:12px 0; display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+.result-preview{ max-width:100%; border:1px solid #e6e9ee; border-radius:6px; box-shadow:0 6px 18px rgba(15,23,42,0.06); }
+.share-controls{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.share-controls .small{ margin-left:8px; color:var(--muted) }
+
+/* footer / footnote styling */
+.site-footer{
+  width:100%;
+  max-width:720px;
+  text-align:center;
+  font-size:0.9rem;
+  color:var(--muted);
+  margin-top:12px;
+  padding:10px 6px;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.site-footer .tm-symbol{
+  font-size:0.7em;
+  vertical-align:super;
+  margin-left:6px;
+  color:var(--muted);
+}
+.site-footer a{
+  color:var(--accent);
+  text-decoration:none;
+}
+.site-footer a:hover,
+.site-footer a:focus{
+  text-decoration:underline;
+}
+
+/* Mobile / small-screen considerations:
+   - Many mobile browsers block autoplay or heavy video; hide the video on small screens for performance
+   - You can adjust the breakpoint as needed
+*/
+@media (max-width:720px){
+  .bg-video{ display:none; }
+  .video-overlay{ background: rgba(0,0,0,0.0); }
+}
+
+/* responsive adjustments */
+@media (max-width:520px){
+  .quiz-header{gap:10px;padding:12px}
+  #logo{width:48px;height:48px;flex:0 0 48px}
+  .title-block h1{font-size:1.05rem}
+}
